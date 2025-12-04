@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gráficas interactivas PCA Saber Pro</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1, h2 { text-align: center; }
+
+    .grafica {
+      margin: 30px auto;
+      max-width: 1000px;
+      border: 1px solid #ccc;
+      padding: 14px;
+      background-color: #fafafa;
+      border-radius: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 650px;
+      border: none;
+      background: white;
+      border-radius: 8px;
+    }
+
+    .abrir {
+      text-align: center;
+      margin: 8px 0 12px 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .abrir a {
+      text-decoration: none;
+    }
+
+    .aviso {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border: 1px solid #f5c2c7;
+      background: #f8d7da;
+      color: #842029;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    code { font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+
+  <h1>Gráficas interactivas – PCA Saber Pro (2018–2022)</h1>
+
+  <!-- 1) Boxplot -->
+  <div class="grafica">
+    <h2>Boxplot de PC1 por estrato socioeconómico</h2>
+    <div class="abrir">
+      <a href="fig_boxplot_pc1_estrato.html" target="_blank" rel="noopener">Abrir esta gráfica en una pestaña</a>
+      · <code>fig_boxplot_pc1_estrato.html</code>
+    </div>
+    <iframe class="graf-iframe" src="fig_boxplot_pc1_estrato.html"></iframe>
+    <div class="aviso">⚠️ No se pudo cargar. Verifica que el archivo exista en la misma carpeta que <code>index.html</code> y abre desde <code>http://localhost:8000/</code> (no <code>file:///</code>).</div>
+  </div>
+
+  <!-- 2) MAPA (tu ruta exacta está en la MISMA carpeta, así que va relativo) -->
+  <div class="grafica">
+    <h2>Mapa de Colombia: PC1 por departamentos</h2>
+    <div class="abrir">
+      <a href="fig_mapa_pc1_departamentos.html" target="_blank" rel="noopener">Abrir esta gráfica en una pestaña</a>
+      · <code>fig_mapa_pc1_departamentos.html</code>
+    </div>
+    <iframe class="graf-iframe" src="fig_mapa_pc1_departamentos.html"></iframe>
+    <div class="aviso">⚠️ No se pudo cargar el mapa. Confirma que el archivo se llame exactamente <code>fig_mapa_pc1_departamentos.html</code> y esté junto a <code>index.html</code>.</div>
+  </div>
+
+  <!-- 3) Dispersión -->
+  <div class="grafica">
+    <h2>Dispersión PC1 vs PC2 coloreada por estrato</h2>
+    <div class="abrir">
+      <a href="fig_dispersion_pc1_pc2_estrato.html" target="_blank" rel="noopener">Abrir esta gráfica en una pestaña</a>
+      · <code>fig_dispersion_pc1_pc2_estrato.html</code>
+    </div>
+    <iframe class="graf-iframe" src="fig_dispersion_pc1_pc2_estrato.html"></iframe>
+    <div class="aviso">⚠️ No se pudo cargar. Revisa archivo/ruta.</div>
+  </div>
+
+  <!-- 4) Loadings -->
+  <div class="grafica">
+    <h2>Cargas (loadings) de la primera componente principal (PC1)</h2>
+    <div class="abrir">
+      <a href="fig_loadings_pc1.html" target="_blank" rel="noopener">Abrir esta gráfica en una pestaña</a>
+      · <code>fig_loadings_pc1.html</code>
+    </div>
+    <iframe class="graf-iframe" src="fig_loadings_pc1.html"></iframe>
+    <div class="aviso">⚠️ No se pudo cargar. Revisa archivo/ruta.</div>
+  </div>
+
+  <!-- 5) Barras apiladas -->
+  <div class="grafica">
+    <h2>Distribución de PC1 según tipo de financiación (barras apiladas beca / no beca)</h2>
+    <div class="abrir">
+      <a href="fig_pc1_barras_apiladas_beca.html" target="_blank" rel="noopener">Abrir esta gráfica en una pestaña</a>
+      · <code>fig_pc1_barras_apiladas_beca.html</code>
+    </div>
+    <iframe class="graf-iframe" src="fig_pc1_barras_apiladas_beca.html"></iframe>
+    <div class="aviso">⚠️ No se pudo cargar. Revisa archivo/ruta.</div>
+  </div>
+
+  <!-- 6) Scree plot -->
+  <div class="grafica">
+    <h2>Scree plot interactivo: varianza explicada por componente</h2>
+    <div class="abrir">
+      <a href="fig_pca_scree_plotly.html" target="_blank" rel="noopener">Abrir esta gráfica en una pestaña</a>
+      · <code>fig_pca_scree_plotly.html</code>
+    </div>
+    <iframe class="graf-iframe" src="fig_pca_scree_plotly.html"></iframe>
+    <div class="aviso">⚠️ No se pudo cargar. Revisa archivo/ruta.</div>
+  </div>
+
+  <script>
+    // Si un iframe no llega a cargar en 2.5s, muestra el aviso.
+    document.querySelectorAll(".graf-iframe").forEach((frame) => {
+      const aviso = frame.parentElement.querySelector(".aviso");
+      let didLoad = false;
+
+      frame.addEventListener("load", () => {
+        didLoad = true;
+        if (aviso) aviso.style.display = "none";
+      });
+
+      setTimeout(() => {
+        if (!didLoad && aviso) aviso.style.display = "block";
+      }, 2500);
+    });
+  </script>
+
+</body>
+</html>
